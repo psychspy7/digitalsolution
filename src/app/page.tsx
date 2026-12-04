@@ -23,12 +23,19 @@ import { templates, industries } from "@/lib/catalogue";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "KITTY CORP Studio",
+  "@id": "https://business.thekittycorp.com/#organization",
+  name: "KITTY CORP Digital Solutions",
   url: "https://business.thekittycorp.com/",
   logo: "https://thekittycorp.com/brand/kitty-corp-logo-dark.webp",
   description:
-    "KITTY CORP designs and develops business websites, e-commerce platforms and custom digital experiences for clients in India and worldwide.",
+    "KITTY CORP Digital Solutions designs and develops business websites, e-commerce platforms and custom digital experiences for clients in India and worldwide.",
   areaServed: ["India", "Worldwide"],
+  parentOrganization: {
+    "@type": "Organization",
+    "@id": "https://thekittycorp.com/#organization",
+    name: "KITTY CORP",
+    url: "https://thekittycorp.com/",
+  },
   priceRange: "USD 200–1500+",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -165,59 +172,8 @@ export default function Home() {
             </article>
             <article className="bonus-card">
               <ShieldCheck size={21} />
-              <div><h3>Your accounts. Your control.</h3><p>Hosting, third-party APIs and paid plugins/apps are purchased directly under your own accounts.</p></div>
+              <div><h3>Your accounts. Your control.</h3><p>Hosting, third-party APIs and paid plugins are agreed in the project scope and remain transparent.</p></div>
             </article>
-          </div>
-          <p className="pricing-disclaimer">Domain availability and eligibility are confirmed before registration. Third-party subscriptions, usage charges, taxes and premium domain costs are separate unless your written quote says otherwise. Ongoing maintenance begins only if you choose a paid plan.</p>
-        </section>
-
-        <section id="industries" className="section-wrap industry-showcase" aria-labelledby="industries-title">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">INDUSTRIES WE SERVE</span>
-              <h2 id="industries-title">Explore our industry collections.<br /><span className="heading-sub">Find a starting point for your field.</span></h2>
-            </div>
-            <p>Browse all 18 collections. Each one opens a focused set of website concepts and starting points for that industry.</p>
-          </div>
-          <div className="industry-grid compact-industry-grid">
-            {industries.map((industry) => (
-              <Link href={`/${industry.id}`} key={industry.id} className="industry-link">
-                <h3>{industry.name}</h3><ArrowUpRight size={17} />
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="compact-details-section" aria-label="Explore the studio">
-          <details id="blueprints" className="home-details">
-            <summary>
-              <span><strong>Explore 88 website blueprints</strong><small>Preview layouts and concepts across different business needs.</small></span>
-              <ChevronDown size={20} />
-            </summary>
-            <div className="home-details-content"><TemplateLibrary /></div>
-          </details>
-          <details className="home-details">
-            <summary>
-              <span><strong>How projects work</strong><small>A simple, transparent delivery process.</small></span>
-              <ChevronDown size={20} />
-            </summary>
-            <div className="home-details-content">
-              <div className="process-compact-grid">
-                <article><span>01</span><h3>Discovery & scope</h3><p>We understand your business, audience and requirements, then confirm the deliverables in writing.</p></article>
-                <article><span>02</span><h3>Design & build</h3><p>We shape the experience, share progress for review and develop the agreed website.</p></article>
-                <article><span>03</span><h3>Launch & handover</h3><p>We launch on your domain and keep hosting and third-party services under your accounts.</p></article>
-              </div>
-            </div>
-          </details>
-        </section>
-
-        <section className="closing-cta compact-closing">
-          <span className="eyebrow">START A PROJECT</span>
-          <h2>Have a business to bring online?<br /><span className="cta-highlight">Let’s talk.</span></h2>
-          <p className="closing-cta-sub">Tell us what you’re building. We’ll discuss the right scope, timeline and package before anything begins.</p>
-          <div className="closing-cta-actions">
-            <a className="button dark cta-large-btn" href={WHATSAPP_URL} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp · {WHATSAPP_NUMBER}</a>
-            <a className="button outline-btn cta-secondary-btn" href="mailto:support@thekittycorp.com">Email the team <ArrowUpRight size={17} /></a>
           </div>
         </section>
       </main>
