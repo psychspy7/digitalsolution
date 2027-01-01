@@ -156,7 +156,7 @@ export function LivePreviewModal({ template, onClose }: LivePreviewModalProps) {
           {/* Action CTAs */}
           <div className="live-preview-actions">
             <Link
-              href={`/admin/demos/new?template=${template.id}`}
+              href={`/inquiry?template=${template.id}`}
               className="button small dark preview-cta-customize"
               title="Customize this blueprint for a client"
             >

@@ -50,11 +50,11 @@ export default async function TemplatePage({
           <div className="template-toolbar-actions">
             <Link
               className="button small dark template-customize-cta"
-              href={`/admin/demos/new?template=${t.id}`}
+              href={`/inquiry?template=${t.id}`}
               title="Customize and generate client prototype"
             >
               <Wand2 size={14} />
-              <span>Customize Blueprint</span>
+              <span>Customize</span>
             </Link>
             <a
               className="button small whatsapp-button template-enquiry-cta"

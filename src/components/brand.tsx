@@ -1,92 +1,25 @@
 "use client";
-
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { ArrowUpRight, MessageCircle, Menu, X } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { OFFICIAL } from "@/lib/catalogue";
 
 export const WHATSAPP_NUMBER = "+919241619573";
-export const WHATSAPP_URL =
-  "https://wa.me/919241619573?text=Hello%20Kitty%20Corp%2C%20I%20would%20like%20to%20discuss%20a%20website%20project%20for%20my%20business.";
+export const WHATSAPP_URL = "https://wa.me/919241619573?text=Hello%20Kitty%20Corp%2C%20I%20would%20like%20to%20discuss%20a%20website%20project%20for%20my%20business.";
 
 export function Brand({ light = false }: { light?: boolean }) {
-  return (
-    <Link href="/" className={`brand ${light ? "light" : ""}`} aria-label="Kitty Corp home">
-      <img
-        className="brand-logo"
-        src="https://thekittycorp.com/brand/kitty-corp-logo-dark.webp"
-        alt="KITTY CORP"
-        width={168}
-        height={42}
-      />
-    </Link>
-  );
+  return <Link href="/" className={light ? "studio-identity light" : "studio-identity"} aria-label="Digital Solutions Studio home"><img src="/studio-mark.webp" alt="" width="36" height="36" /><span>KITTY CORP<small>Digital Solutions Studio</small></span></Link>;
 }
-
 export function SiteNav() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [isOpen]);
-
-  return (
-    <header className="site-nav">
-      <Brand />
-      <nav aria-label="Main navigation" className="nav-desktop">
-        <Link href="/#blueprints">Blueprints</Link>
-        <Link href="/#pricing">Pricing</Link>
-        <Link href="/#industries">Industries</Link>
-      </nav>
-      <div className="nav-actions">
-        <a className="button small whatsapp-button" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="WhatsApp Consultation">
-          <MessageCircle size={15} /><span>WhatsApp</span>
-        </a>
-        <a className="button small dark nav-official-link" href={OFFICIAL} target="_blank" rel="noreferrer" aria-label="Visit official KITTY CORP website">
-          <span>thekittycorp.com</span><ArrowUpRight size={14} />
-        </a>
-        <button className="nav-mobile-toggle" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? "Close navigation" : "Open navigation"} aria-expanded={isOpen} type="button">
-          {isOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </div>
-      {isOpen && (
-        <div className="nav-mobile-drawer">
-          <nav aria-label="Mobile navigation">
-            <Link href="/#blueprints" onClick={() => setIsOpen(false)}>Blueprints</Link>
-            <Link href="/#pricing" onClick={() => setIsOpen(false)}>Pricing</Link>
-            <Link href="/#industries" onClick={() => setIsOpen(false)}>Industries</Link>
-            <a className="button whatsapp-button" href={WHATSAPP_URL} target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)}>
-              <MessageCircle size={16} /> WhatsApp: {WHATSAPP_NUMBER}
-            </a>
-            <a className="button dark" href={OFFICIAL} target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)}>
-              Visit thekittycorp.com <ArrowUpRight size={16} />
-            </a>
-          </nav>
-        </div>
-      )}
-    </header>
-  );
+  function toggle() {
+    const root = document.documentElement;
+    const dark = root.dataset.appearance ? root.dataset.appearance === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.appearance = dark ? "light" : "dark";
+    try { localStorage.setItem("studio-appearance",root.dataset.appearance); } catch {}
+  }
+  return <header className="studio-mast"><Brand/><nav aria-label="Studio"><Link href="/#blueprints">Demos</Link><Link href="/#pricing">Pricing</Link><Link href="/#industries">Industries</Link></nav>
+    <div className="studio-tools"><a href={WHATSAPP_URL} aria-label="Discuss a project on WhatsApp">WhatsApp</a><button onClick={toggle} type="button" aria-label="Switch light or dark appearance"><Sun className="sun-icon" size={18}/><Moon className="moon-icon" size={18}/></button></div></header>;
 }
-
 export function SiteFooter() {
-  return (
-    <footer className="site-footer">
-      <Brand />
-      <p>Thoughtful websites for ambitious businesses. Brought online with authority.</p>
-      <div className="footer-links">
-        <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="footer-whatsapp">
-          <MessageCircle size={16} /> WhatsApp: {WHATSAPP_NUMBER}
-        </a>
-        <a href="mailto:support@thekittycorp.com">support@thekittycorp.com</a>
-        <a href={OFFICIAL} target="_blank" rel="noreferrer">thekittycorp.com <ArrowUpRight size={16} /></a>
-      </div>
-      <nav className="footer-legal" aria-label="Legal information">
-        <Link href="/privacy-policy">Privacy Policy</Link>
-        <Link href="/terms-and-conditions">Terms & Conditions</Link>
-        <Link href="/refund-cancellation">Refund & Cancellation</Link>
-      </nav>
-      <span>© {new Date().getFullYear()} KITTY CORP. All rights reserved.</span>
-    </footer>
-  );
+  return <footer className="studio-foot"><Brand/><div><a href="mailto:support@thekittycorp.com">Email the Studio</a><a href={OFFICIAL}>KITTY CORP</a></div>
+    <nav aria-label="Legal"><Link href="/privacy-policy">Privacy</Link><Link href="/terms-and-conditions">Terms</Link><Link href="/refund-cancellation">Refunds &amp; cancellation</Link></nav></footer>;
 }

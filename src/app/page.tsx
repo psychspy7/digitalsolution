@@ -1,23 +1,8 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  Globe2,
-  Layers,
-  MessageCircle,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
-import {
-  SiteNav,
-  SiteFooter,
-  WHATSAPP_URL,
-  WHATSAPP_NUMBER,
-} from "@/components/brand";
-import { TemplateLibrary, TemplateThumbnail } from "@/components/template-library";
+import Image from "next/image";
+import { ArrowUpRight, Check, Globe2, Layers, ShieldCheck } from "lucide-react";
+import { SiteNav, SiteFooter, WHATSAPP_URL } from "@/components/brand";
+
 import { templates, industries } from "@/lib/catalogue";
 
 const jsonLd = {
@@ -52,6 +37,7 @@ export default function Home() {
   const premierTemplate =
     templates.find((template) => template.id === "real-estate-1") || templates[0];
 
+  const selected = industries.slice(0, 6).map(industry => templates.find(t => t.industry === industry.id)).filter(t => t !== undefined);
   return (
     <>
       <script
@@ -59,63 +45,24 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SiteNav />
-      <main id="main" className="studio-compact">
-        <section className="landing-hero compact-hero">
-          <div className="hero-copy">
-            <div className="hero-badge">
-              <span className="hero-badge-dot" />
-              <span>KITTY CORP STUDIO · INDIA & WORLDWIDE</span>
-            </div>
-            <h1>
-              We build websites that grow your business.
-              <br />
-              <span className="hero-gradient-text">Built to convert.</span>
-            </h1>
-            <p className="hero-subtitle">
-              Thoughtful, high-performance websites for ambitious businesses.
-              From a focused business presence to a complete online store, every
-              project is shaped around your goals.
-            </p>
-            <div className="button-row">
-              <Link className="button dark" href="#pricing">
-                View packages <ArrowRight size={17} />
-              </Link>
-              <a className="button whatsapp-button" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-                <MessageCircle size={17} /> Talk to our team
-              </a>
-            </div>
-            <div className="hero-footnote">
-              <CheckCircle2 size={15} className="footnote-check" />
-              <span>Clear scope · Client-owned accounts · Support options agreed upfront</span>
-            </div>
-          </div>
-          <div className="hero-composition compact-showcase">
-            <div className="studio-window">
-              <div className="studio-window-bar">
-                <div className="window-dots"><span className="dot dot-red" /><span className="dot dot-yellow" /><span className="dot dot-green" /></div>
-                <div className="window-address-pill"><span className="pill-lock">⌑</span><span>business.thekittycorp.com/{premierTemplate.industry}</span></div>
-                <div className="window-latency-badge"><Sparkles size={11} /> Studio preview</div>
-              </div>
-              <div className="studio-window-content">
-                <TemplateThumbnail template={premierTemplate} />
-              </div>
-            </div>
-          </div>
+      <main id="main" className="studio-edition">
+        <section className="studio-feature"><div>
+          <h1>Explore our website demos.</h1><p>Open a working design. Try it as a visitor, then tell us what your business needs.</p>
+          <div className="studio-actions"><Link href={`/templates/${premierTemplate.id}`}>Preview this design</Link><a href="/library">Browse all {templates.length} demos</a></div>
+        </div><figure><Link href={`/templates/${premierTemplate.id}`} aria-label={`Preview ${premierTemplate.name}`}><Image src="/residential-demo.webp" alt="The residential property demo homepage, with its property collection and viewing enquiry" width={1280} height={840} preload sizes="(max-width:780px) 92vw, 54vw" /></Link><figcaption>{premierTemplate.name}</figcaption></figure></section>
+        <section className="demo-index" id="blueprints">
+          <div className="demo-heading"><h2>Selected designs</h2><Link href="/library">View all {templates.length} demos</Link></div>
+          <ul className="studio-selection">{selected.map(t => <li key={t.id}>
+            <span>{industries.find(i => i.id === t.industry)?.name}</span>
+            <Link className="selection-title" href={`/templates/${t.id}`}>{t.specialty}</Link>
+            <Link href={`/inquiry?template=${t.id}`} aria-label={`Customize ${t.specialty}`}>Customize</Link>
+          </li>)}</ul>
         </section>
-
-        <section className="service-strip compact-strip" aria-label="Studio highlights">
-          <div className="strip-item"><span className="strip-number">88</span><span className="strip-label">Website blueprints</span></div>
-          <div className="strip-divider" />
-          <div className="strip-item"><span className="strip-number">18</span><span className="strip-label">Industry collections</span></div>
-          <div className="strip-divider" />
-          <div className="strip-item"><span className="strip-number">Worldwide</span><span className="strip-label">Project enquiries welcome</span></div>
-        </section>
-
         <section id="pricing" className="section-wrap pricing-section compact-pricing">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">WEBSITE PACKAGES</span>
-              <h2>Clear starting points.<br /><span className="heading-sub">Built around your business.</span></h2>
+              
+              <h2>Packages and pricing</h2>
             </div>
             <p>Prices are starting points in USD. Your final quote reflects the agreed scope, content, integrations and delivery requirements.</p>
           </div>
@@ -133,7 +80,7 @@ export default function Home() {
               <a className="button outline-btn pricing-action-btn" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Discuss Basic <ArrowUpRight size={16} /></a>
             </article>
             <article className="pricing-card featured-pricing-card">
-              <div className="featured-ribbon">For growing businesses</div>
+              
               <span className="pricing-tier-label">Business Website</span>
               <div className="pricing-amount"><h3>From $800</h3><small>USD · one-time project starting price</small></div>
               <p>A tailored multi-page platform to present your services, build trust and turn visits into qualified enquiries.</p>
@@ -181,8 +128,8 @@ export default function Home() {
         <section id="industries" className="section-wrap industry-showcase" aria-labelledby="industries-title">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">INDUSTRIES WE SERVE</span>
-              <h2 id="industries-title">Explore our industry collections.<br /><span className="heading-sub">Find a starting point for your field.</span></h2>
+              
+              <h2 id="industries-title">Industry collections</h2>
             </div>
             <p>Browse all 18 collections. Each one opens a focused set of website concepts and starting points for that industry.</p>
           </div>
@@ -195,40 +142,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="compact-details-section" aria-label="Explore the studio">
-          <details id="blueprints" className="home-details">
-            <summary>
-              <span><strong>Explore 88 website blueprints</strong><small>Preview layouts and concepts across different business needs.</small></span>
-              <ChevronDown size={20} />
-            </summary>
-            <div className="home-details-content"><TemplateLibrary /></div>
-          </details>
-          <details className="home-details">
-            <summary>
-              <span><strong>How projects work</strong><small>A simple, transparent delivery process.</small></span>
-              <ChevronDown size={20} />
-            </summary>
-            <div className="home-details-content">
-              <div className="process-compact-grid">
-                <article><span>01</span><h3>Discovery & scope</h3><p>We understand your business, audience and requirements, then confirm the deliverables in writing.</p></article>
-                <article><span>02</span><h3>Design & build</h3><p>We shape the experience, share progress for review and develop the agreed website.</p></article>
-                <article><span>03</span><h3>Launch & handover</h3><p>We launch on your domain and keep hosting and third-party services under your accounts.</p></article>
-              </div>
-            </div>
-          </details>
-        </section>
-
-        <section className="closing-cta compact-closing">
-          <span className="eyebrow">START A PROJECT</span>
-          <h2>Have a business to bring online?<br /><span className="cta-highlight">Let’s talk.</span></h2>
-          <p className="closing-cta-sub">Tell us what you’re building. We’ll discuss the right scope, timeline and package before anything begins.</p>
-          <div className="closing-cta-actions">
-            <a className="button dark cta-large-btn" href={WHATSAPP_URL} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp · {WHATSAPP_NUMBER}</a>
-            <a className="button outline-btn cta-secondary-btn" href="mailto:support@thekittycorp.com">Email the team <ArrowUpRight size={17} /></a>
-          </div>
-        </section>
-      </main>
-      <SiteFooter />
+      </main><SiteFooter />
     </>
   );
 }

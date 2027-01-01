@@ -8,7 +8,7 @@ import {
   Search,
   SlidersHorizontal,
   Eye,
-  Sparkles,
+
   ArrowUpDown,
   Wand2,
 } from "lucide-react";
@@ -112,9 +112,9 @@ export function TemplateCard({
           </button>
 
           <Link
-            href={`/admin/demos/new?template=${t.id}`}
+            href={`/inquiry?template=${t.id}`}
             className="button small dark customize-btn"
-            title={`Customize ${t.specialty} for client`}
+            aria-label={`Customize ${t.name}`}
           >
             <Wand2 size={13} />
             <span className="desktop-only-text">Customize</span>
@@ -191,11 +191,11 @@ export function TemplateLibrary({
     <div className={compact ? "library compact" : "library"}>
       {/* Category Horizontal Segmented Pill Bar */}
       {!industryId && (
-        <div className="category-pill-container" role="tablist" aria-label="Industry filter">
+        <div className="category-pill-container" role="group" aria-label="Industry filter">
           <button
             type="button"
-            role="tab"
-            aria-selected={category === "all"}
+            
+            aria-pressed={category === "all"}
             className={`category-pill ${category === "all" ? "active" : ""}`}
             onClick={() => setCategory("all")}
           >
@@ -208,8 +208,8 @@ export function TemplateLibrary({
               <button
                 key={ind.id}
                 type="button"
-                role="tab"
-                aria-selected={category === ind.id}
+                
+                aria-pressed={category === ind.id}
                 className={`category-pill ${
                   category === ind.id ? "active" : ""
                 }`}
@@ -230,7 +230,7 @@ export function TemplateLibrary({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 88 blueprints by specialty, name, or industry…"
+            placeholder={`Search ${templates.length} demos`}
             aria-label="Search templates"
           />
           {query && (
@@ -287,9 +287,7 @@ export function TemplateLibrary({
           {category !== "all" && ` in ${getIndustry(category)?.name}`}
           {layout !== "all" && ` (${layout} style)`}
         </p>
-        <span className="results-verified-badge">
-          <Sparkles size={13} /> Sub-400ms Edge Verified
-        </span>
+
       </div>
 
       {/* Grid of Templates */}
