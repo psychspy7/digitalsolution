@@ -75,3 +75,5 @@ body:has(.studio-mast) :focus-visible { outline: 3px solid var(--type); outline-
   .studio-selection li { grid-template-columns:1fr auto; gap:4px 12px; }
   .studio-selection li > span { grid-column:1 / -1; }
 }
+.studio-edition .thumbnail-topbar { background:var(--surface); color:var(--type); }
+.studio-edition .thumbnail-topbar :is(.thumbnail-badge,.thumbnail-industry) { color:var(--type); background:var(--surface); }
